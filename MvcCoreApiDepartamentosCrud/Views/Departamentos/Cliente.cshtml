@@ -1,0 +1,87 @@
+﻿@section Scripts {
+    <script src="~/js/serviceapidepartamento.js"></script>
+<script>
+   //let url="https://apicorecruddepartamentoskbs.azurewebsites.net/";//url de nuestro server
+    $(document).ready(function(){
+        loadDepartamentos();
+    
+        //vamos con insertar
+            $("#btninsert").click(function(){
+                let id =parseInt($("#cajaid").val());
+                let nombre =$("#cajanombre").val();
+                let localidad =$("#cajalocalidad").val();
+                //llamamos al create
+                createDepartamentoAsync(id,nombre,localidad,function(){
+                    loadDepartamentos();
+                })
+
+                
+            })
+                //vamos con update
+                $("#btnupdate").click(function(){
+                    let id =parseInt($("#cajaid").val());
+                    let nombre =$("#cajanombre").val();
+                    let localidad =$("#cajalocalidad").val();
+
+                    updateDepartamentoAsync(id,nombre,localidad,function(){
+                       loadDepartamentos();
+                    })
+                })
+                    //vamos con DELETE
+                        $("#btndelete").click(function(){
+                        let id =$("#cajaid").val();
+
+                             deleteDepartamentoAsync(id,function(){
+                                loadDepartamentos(); 
+                             });
+                    })
+
+            function loadDepartamentos() {
+                 getDepartamentosAsync(function(data){
+                     var html = "";
+                     $.each(data, function (index, dept) {
+                         html += "<tr>";
+                         html += "<td>" + dept.idDepartamento + "</td>";
+                         html += "<td>" + dept.nombre + "</td>";
+                         html += "<td>" + dept.localidad + "</td>";
+                         html += "</tr>";
+                     })
+                     $("#tabladepartamentos tbody").html(html);
+                 })
+             }
+
+            })
+</script>
+}
+
+<h1>Api departamentos Client</h1>
+
+<div class="text-center">
+    <h1 class="display-4" style="color:forestgreen">Api DEPARTAMENTOS Client</h1>
+
+    <form >
+        <label>IdDept</label>
+        <input type="number" id="cajaid" class="form-control"/>
+        <label>Nombre</label>
+        <input type="text" id="cajanombre" class="form-control"/>
+        <label>Localidad</label>
+        <input type="text" id="cajalocalidad" class="form-control"/>
+
+        @* tienes que especificar el type="button",no es method post *@
+        <button type="button" class="btn btn-success" id="btninsert">Crear</button>
+        <button type="button" class="btn btn-info" id="btnupdate">Actualizar</button>
+        <button type="button" class="btn btn-danger" id="btndelete">Eliminar</button>
+    </form>
+
+    <table class="table table-bordered" id="tabladepartamentos">
+        <thead>
+            <tr>
+                <th>DEPTNO</th>
+                <th>NOMBRE</th>
+                <th>LOCALIDAD</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+</div>
+
